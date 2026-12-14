@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Design tokens, taken from the live site's CSS custom properties. */
+@theme {
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+
+  --color-canvas: hsl(0 0% 4%);
+  --color-surface-1: hsl(0 0% 8%);
+  --color-surface-2: hsl(0 0% 10%);
+  --color-surface-3: hsl(0 0% 13%);
+  --color-fg: hsl(0 0% 98%);
+  --color-fg-secondary: hsl(0 0% 72%);
+  --color-fg-muted: hsl(0 0% 50%);
+  --color-brand: hsl(351 78% 47%);
+  --color-brand-press: hsl(351 78% 38%);
+
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-feature-settings: "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: white;
+  }
+
+  /* 16px inputs stop iOS Safari zooming the page on focus. */
+  input {
+    font-size: 16px;
+  }
+}
