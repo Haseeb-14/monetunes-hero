@@ -9,6 +9,14 @@ export type NavLink = {
   href: string;
 };
 
+/** A navigation entry that opens a list of links instead of navigating. */
+export type NavGroup = {
+  label: string;
+  links: readonly NavLink[];
+};
+
+export type NavItem = NavLink | NavGroup;
+
 /** One word of the hero headline. */
 export type HeadlineWord = {
   text: string;

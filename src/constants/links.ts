@@ -1,4 +1,4 @@
-import type { NavLink } from "@/types";
+import type { NavItem } from "@/types";
 
 const SITE_URL = "https://www.monetunes.com";
 const APP_URL = "https://app.monetunes.com";
@@ -11,10 +11,22 @@ export const LINKS = {
   calculator: `${SITE_URL}/free-royalty-calculator`,
 } as const;
 
-export const NAV_LINKS: readonly NavLink[] = [
+/** The main navigation, in display order. "Use Cases" opens a list of pages. */
+export const NAV_ITEMS: readonly NavItem[] = [
   { label: "Pricing", href: `${SITE_URL}/pricing` },
   { label: "Partners", href: `${SITE_URL}/partners` },
   { label: "How it works", href: `${SITE_URL}/how-it-works` },
+  {
+    label: "Use Cases",
+    links: [
+      { label: "For Booking Agencies", href: `${SITE_URL}/for/booking-agencies` },
+      { label: "For Management Agencies", href: `${SITE_URL}/for/management-agencies` },
+      { label: "For Songwriters", href: `${SITE_URL}/for/songwriters` },
+      { label: "For Record Labels", href: `${SITE_URL}/for/record-labels` },
+      { label: "For Producers", href: `${SITE_URL}/for/producers` },
+      { label: "For Artists", href: `${SITE_URL}/for/artists` },
+    ],
+  },
   { label: "Blog", href: `${SITE_URL}/blog` },
 ];
 

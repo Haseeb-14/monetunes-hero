@@ -21,12 +21,12 @@ Needs Node 20.19 or newer. Stack: Vite, React 19, TypeScript, Tailwind CSS 4, Fr
 ```
 src/
   components/
-    header/     Header, MobileMenu, MenuIcon
+    header/     Header, NavDropdown, MobileMenu, MobileNavGroup, MenuIcon
     hero/       Hero, Headline, RoyaltySearch, SocietyNetwork, SocietySignal, LogoMarquee
     ui/         Button, Icons
   constants/    copy, links, society data, diagram geometry, animation timings
-  hooks/        useCycle, useMobileMenu, useScrolled
-  lib/          cn (class merging), geometry helpers
+  hooks/        useCycle, useDismiss, useMobileMenu, useScrolled
+  lib/          cn (class merging), geometry and navigation helpers
   types/        shared types
   index.css     design tokens as a Tailwind theme
 ```
@@ -39,7 +39,7 @@ src/
 | `hero/SocietyNetwork.tsx` | The diagram: rails, hub, and one `SocietySignal` per society |
 | `hero/SocietySignal.tsx` | One society's node, its travelling pulse, and the hub's ring |
 | `hero/LogoMarquee.tsx` | The looping strip of society logos |
-| `header/Header.tsx` | Navigation bar; `MobileMenu` and `MenuIcon` sit beside it |
+| `header/Header.tsx` | Navigation bar; the "Use Cases" dropdown, mobile menu and menu icon sit beside it |
 
 Components hold layout and behaviour only. Text lives in `constants/content.ts`, the societies in `constants/societies.ts`, and the shared easings, variants and diagram timings in `constants/motion.ts` and `constants/network.ts`. Imports use the `@/` alias for `src/`.
 
@@ -59,7 +59,7 @@ The diagram is a single SVG, so it scales with its column. The page was checked 
 - **Payment pulses.** Each society sends a red pulse down its rail. When it lands, a ring expands from the hub, and the node's outline flashes as the pulse leaves. Each society has its own period, so the six never settle into a repeating beat.
 - **One clock per society.** A single looping motion value drives each society's pulse, hub ring and node flash through `useTransform`, so the three stay in step without separately timed animations.
 - **Marquee.** A CSS animation, not Framer Motion: it runs off the main thread and pauses on hover.
-- **Small touches.** The menu icon folds into a cross, the form shakes briefly on an empty submit, and messages under the form open and close smoothly.
+- **Small touches.** The "Use Cases" panel fades in under its tab, the menu icon folds into a cross, the form shakes briefly on an empty submit, and messages under the form open and close smoothly.
 
 The pulses wait for the entrance to finish and pause while the diagram is off screen.
 
@@ -69,7 +69,7 @@ With the operating system's reduced-motion setting on, the pulses and marquee do
 
 - **Search is not connected.** The live form calls the Monetunes API. Here `RoyaltySearch` takes an `onSearch` callback, and `App.tsx` passes a stand-in that waits a moment and reports that it is a demo.
 - **"Book a demo" opens the Cal.com booking page in a new tab.** The live site embeds the same page in a dialog.
-- **"Use Cases" is left out of the navigation.** Its entries come from the site's CMS.
+- **The "Use Cases" entries are a fixed list.** The live site loads them from its CMS; here the six current pages are listed in `constants/links.ts`.
 - **Navigation links point at the live site,** since this project contains only the hero.
 - **The cookie banner and chat widget are not included.**
 

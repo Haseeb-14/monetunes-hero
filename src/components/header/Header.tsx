@@ -3,14 +3,16 @@ import logo from "@/assets/monetunes-logo.png";
 import { ButtonLink } from "@/components/ui/Button";
 import { NAV_COPY } from "@/constants/content";
 import { HEADER_SCROLL_THRESHOLD, MOBILE_MENU_ID } from "@/constants/layout";
-import { LINKS, NAV_LINKS, NEW_TAB_PROPS } from "@/constants/links";
+import { LINKS, NAV_ITEMS, NEW_TAB_PROPS } from "@/constants/links";
 import { EASE_OUT, HEADER_ENTRANCE } from "@/constants/motion";
 import { useMobileMenu } from "@/hooks/useMobileMenu";
 import { useScrolled } from "@/hooks/useScrolled";
 import { cn } from "@/lib/cn";
+import { isNavGroup } from "@/lib/nav";
 import { MenuIcon } from "./MenuIcon";
 import { MobileMenu } from "./MobileMenu";
-import { CALCULATOR_LINK_CLASS } from "./styles";
+import { NavDropdown } from "./NavDropdown";
+import { CALCULATOR_LINK_CLASS, NAV_LINK_CLASS } from "./styles";
 
 export function Header() {
   const menu = useMobileMenu();
@@ -37,15 +39,15 @@ export function Header() {
           </a>
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="px-3 py-2 text-sm font-medium whitespace-nowrap text-fg-secondary transition-colors duration-150 hover:text-fg"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) =>
+              isNavGroup(item) ? (
+                <NavDropdown key={item.label} group={item} />
+              ) : (
+                <a key={item.href} href={item.href} className={NAV_LINK_CLASS}>
+                  {item.label}
+                </a>
+              ),
+            )}
             <a href={LINKS.calculator} className={cn(CALCULATOR_LINK_CLASS, "ml-1 px-2.5 py-1")}>
               {NAV_COPY.calculator}
             </a>

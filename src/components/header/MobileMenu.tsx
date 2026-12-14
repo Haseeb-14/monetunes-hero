@@ -2,10 +2,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ButtonLink } from "@/components/ui/Button";
 import { NAV_COPY } from "@/constants/content";
 import { MOBILE_MENU_ID } from "@/constants/layout";
-import { LINKS, NAV_LINKS, NEW_TAB_PROPS } from "@/constants/links";
+import { LINKS, NAV_ITEMS, NEW_TAB_PROPS } from "@/constants/links";
 import { EASE_OUT, FADE_UP, HEADER_ENTRANCE, stagger } from "@/constants/motion";
 import { cn } from "@/lib/cn";
-import { CALCULATOR_LINK_CLASS } from "./styles";
+import { isNavGroup } from "@/lib/nav";
+import { MobileNavGroup } from "./MobileNavGroup";
+import { CALCULATOR_LINK_CLASS, MOBILE_NAV_LINK_CLASS } from "./styles";
 
 type Props = {
   open: boolean;
@@ -29,17 +31,21 @@ export function MobileMenu({ open, onNavigate }: Props) {
         >
           <motion.div variants={stagger(0.04, 0.05)} className="mx-auto max-w-7xl">
             <nav aria-label="Mobile" className="flex flex-col gap-1 px-4 pt-4">
-              {NAV_LINKS.map((link) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  onClick={onNavigate}
-                  variants={FADE_UP}
-                  className="rounded-md px-4 py-3 text-sm font-medium text-fg-secondary transition-colors duration-150 hover:text-fg"
-                >
-                  {link.label}
-                </motion.a>
-              ))}
+              {NAV_ITEMS.map((item) =>
+                isNavGroup(item) ? (
+                  <MobileNavGroup key={item.label} group={item} onNavigate={onNavigate} />
+                ) : (
+                  <motion.a
+                    key={item.href}
+                    href={item.href}
+                    onClick={onNavigate}
+                    variants={FADE_UP}
+                    className={MOBILE_NAV_LINK_CLASS}
+                  >
+                    {item.label}
+                  </motion.a>
+                ),
+              )}
               <motion.a
                 href={LINKS.calculator}
                 onClick={onNavigate}
